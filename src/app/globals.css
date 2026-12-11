@@ -65,22 +65,22 @@ img { max-width: 100%; }
   50% { opacity: 1; transform: scale(1.12) rotate(45deg); }
 }
 
-/* Shooting stars: visible for a moment, then wait for the next pass */
+/* Shooting stars with golden tails: streak across, then wait for the next pass */
 .shoot {
-  position: absolute; z-index: 1; width: 150px; height: 2px; border-radius: 2px; opacity: 0;
-  background: linear-gradient(90deg, rgba(255, 250, 230, 0), #fffaf0);
-  filter: drop-shadow(0 0 6px #fff3c4);
-  animation: shoot linear infinite;
+  position: absolute; z-index: 1; width: var(--tail, 150px); height: 3px; border-radius: 3px; opacity: 0;
+  background: linear-gradient(90deg, rgba(216, 185, 106, 0), rgba(255, 215, 120, .55) 55%, #fffaf0);
+  filter: drop-shadow(0 0 6px #ffe28a) drop-shadow(0 0 2px rgba(168, 138, 62, .8));
+  animation: shoot ease-in infinite;
 }
 .shoot::after {
-  content: ""; position: absolute; right: -3px; top: -2px; width: 6px; height: 6px; border-radius: 50%;
-  background: #fff; box-shadow: 0 0 10px 3px #ffe9a8;
+  content: ""; position: absolute; right: -4px; top: -3px; width: 9px; height: 9px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 12px 4px #ffe9a8, 0 0 24px 8px rgba(255, 214, 110, .6);
 }
 @keyframes shoot {
-  0% { opacity: 0; transform: rotate(16deg) translateX(0); }
-  1% { opacity: 1; }
-  7% { opacity: 0; transform: rotate(16deg) translateX(520px); }
-  100% { opacity: 0; transform: rotate(16deg) translateX(520px); }
+  0% { opacity: 0; transform: rotate(var(--angle, 16deg)) translateX(0); }
+  2% { opacity: 1; }
+  13% { opacity: 0; transform: rotate(var(--angle, 16deg)) translateX(48vw); }
+  100% { opacity: 0; transform: rotate(var(--angle, 16deg)) translateX(48vw); }
 }
 
 /* Snow in three depths */
@@ -117,7 +117,17 @@ img { max-width: 100%; }
 
 /* ───────── Layout ───────── */
 .stage { min-height: 100dvh; display: grid; place-items: center; align-content: center; gap: 14px; padding: 28px 14px 110px; }
-.logo { width: 84px; height: auto; background: #fff; border-radius: 50%; padding: 6px; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45); }
+.logo { width: clamp(110px, 22vw, 150px); height: auto; background: #fff; border-radius: 50%; padding: 6px; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45); }
+/* Rainbow fellowship name under the logo (Christmas only) */
+.brand {
+  margin: -6px 0 2px; text-align: center; font-family: var(--font-display); font-weight: 800; letter-spacing: .01em;
+  font-size: clamp(1.35rem, 5vw, 2.1rem);
+  background: linear-gradient(90deg, #e53935, #fb8c00, #f9c80e, #43a047, #1e88e5, #5e35b1, #d81b60, #e53935) 0 0 / 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .25)) drop-shadow(0 0 10px rgba(255, 255, 255, .8));
+  animation: rainbow 5s linear infinite;
+}
+@keyframes rainbow { to { background-position: 200% 0; } }
 /* Telugu line under the English text */
 .te { display: block; font-family: "Noto Sans Telugu", "Nirmala UI", Gautami, sans-serif; font-weight: 600; font-size: .92em; color: #3d4a45; margin-top: 2px; }
 .q-te { font-size: clamp(1.1rem, 3.2vw, 1.6rem); color: var(--green); margin: 0 0 4px; }
@@ -291,7 +301,43 @@ button.opt:disabled { cursor: default; }
 }
 .banner.gold-banner { background: linear-gradient(90deg, #f3e2b0, #fff6dc, #f3e2b0); color: var(--green); border: 2px solid var(--gold); font-size: 1.1rem; }
 
+/* ───────── Education themes: subject backdrop, no snow, no music ───────── */
+html[data-theme] {
+  --green: #1f2a5c; --green-2: #121a3d; --red: #6a4cf0; --red-2: #4630b8;
+  --gold: #38c6d9; --gold-2: #1f93a3; --teal: #f0a63a;
+  --bg1: #0d1330; --bg2: #2a2370; --grid: rgba(130, 170, 255, .08); --glyph: "🎓";
+}
+html[data-theme="python"] { --green: #22466e; --green-2: #142b45; --red: #306998; --red-2: #1e4a6e; --gold: #ffd43b; --gold-2: #c9a400; --bg1: #0c1f33; --bg2: #2a5a8a; --glyph: "🐍"; }
+html[data-theme="ai"], html[data-theme="artificial-intelligence"] { --red: #9b4ced; --red-2: #6d2fb5; --gold: #ff7ad9; --gold-2: #c2459f; --bg1: #12082a; --bg2: #4a1d80; --glyph: "🤖"; }
+html[data-theme="ml"], html[data-theme="machine-learning"] { --green: #0f3d3e; --green-2: #082526; --red: #0f9d8a; --red-2: #0a6e61; --gold: #8be8c9; --gold-2: #4fb894; --bg1: #061c1f; --bg2: #0f5a5c; --glyph: "📈"; }
+html[data-theme="data-science"] { --red: #e0607e; --red-2: #a83d57; --gold: #ffc35a; --gold-2: #c98f2a; --bg1: #1a1030; --bg2: #4b2a5e; --glyph: "📊"; }
+html[data-theme="web-development"] { --red: #e44d26; --red-2: #a8361a; --gold: #2a9df4; --gold-2: #1a6fb0; --bg1: #101827; --bg2: #26365a; --glyph: "🌐"; }
+html[data-theme="maths"], html[data-theme="math"] { --glyph: "➗"; --bg2: #1d3c6e; }
+html[data-theme="science"] { --red: #2bb673; --red-2: #1d8051; --glyph: "🔬"; --bg2: #134a3a; }
+html[data-theme] body { background: var(--bg1); }
+html[data-theme] .scene {
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 46px 46px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 46px 46px,
+    radial-gradient(ellipse 90% 70% at 75% 0%, var(--bg2), var(--bg1) 75%);
+}
+html[data-theme] .scene::before { /* big faint subject symbol */
+  content: var(--glyph); position: absolute; right: 3vw; bottom: 2vh; font-size: 42vmin; line-height: 1; opacity: .09;
+}
+html[data-theme] .scene::after { background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(255, 255, 255, .07), transparent 75%); }
+html[data-theme] :is(.snow, .sound-toggle, .brand) { display: none; }
+
 /* ───────── Admin ───────── */
+.modes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.mode {
+  display: grid; gap: 4px; justify-items: center; font: inherit; cursor: pointer; padding: 22px 16px;
+  border-radius: 20px; border: 2px solid rgba(20, 60, 48, .15); background: #fff; color: var(--ink);
+  transition: transform .12s, border-color .15s, box-shadow .15s;
+}
+.mode:hover, .mode.on { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 24px -14px rgba(20, 60, 48, .5); }
+.mode .icon { font-size: 2.6rem; }
+.mode b { font-family: var(--font-display); font-size: 1.25rem; color: var(--green); }
+.chips { justify-content: center; }
 .admin-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .tabs { display: flex; gap: 6px; border-bottom: 2px solid rgba(20, 60, 48, .12); margin-bottom: 18px; }
 .tabs button {

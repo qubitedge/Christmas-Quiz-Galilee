@@ -10,7 +10,7 @@ export function SoundToggle() {
     if (localStorage.getItem("quiz-sound") !== "on") return;
     setOn(true);
     const start = (e: PointerEvent) => {
-      if ((e.target as Element).closest(".sound-toggle")) return;
+      if ((e.target as Element).closest(".sound-toggle") || document.documentElement.dataset.theme) return;
       setSoundOn(true);
     };
     window.addEventListener("pointerdown", start, { once: true });

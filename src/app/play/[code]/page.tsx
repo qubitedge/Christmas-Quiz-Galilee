@@ -4,7 +4,7 @@ import { use, useEffect, useRef, useState } from "react";
 import { Confetti } from "@/components/Confetti";
 import { Countdown } from "@/components/Countdown";
 import { Leaderboard, Podium, Rules } from "@/components/Leaderboard";
-import { finalize, OPTIONS, useGame, useGameSounds, type GameState, type Option } from "@/lib/game";
+import { catLabel, finalize, isChristmas, OPTIONS, useGame, useGameSounds, useTheme, type GameState, type Option } from "@/lib/game";
 import { sfx } from "@/lib/sound";
 
 type Answer = { question_id: string; option: Option };
@@ -24,6 +24,7 @@ export default function Play({ params }: { params: Promise<{ code: string }> }) 
   const [me, setMe] = useState<Me | null | undefined>(undefined);
   const { state, now } = useGame(code, me);
   useGameSounds(state);
+  useTheme(state?.session.theme);
   const players = state?.session.players;
   const lastPlayers = useRef(players);
 
@@ -152,7 +153,7 @@ function QuestionView({ code, state, me, now }: { code: string; state: GameState
     <div className="card play">
       <div className="q-head">
         <div>
-          <p className="eyebrow">Question {q.number} of {state.session.total} · {q.category === "BIBLE" ? "Bible" : "Christmas"}</p>
+          <p className="eyebrow">Question {q.number} of {state.session.total} · {catLabel(q.category)}</p>
           <p className="muted small">{me.name}{myRow ? ` · ${myRow.points} pts · #${myRow.rank}` : ""}</p>
         </div>
         {q.status === "ACTIVE" && (
@@ -202,18 +203,19 @@ function QuestionView({ code, state, me, now }: { code: string; state: GameState
 function Final({ state, me }: { state: GameState; me: Me }) {
   const rows = state.leaderboard ?? [];
   const mine = rows.find((r) => r.id === me.id);
+  const xmas = isChristmas(state.session.theme);
   return (
     <div className="card center">
       <Confetti />
       <p className="eyebrow">Final results</p>
       <h1 className="winner">{rows[0] ? `${rows[0].name} wins!` : "Game over"}</h1>
       <Podium rows={rows} />
-      {mine?.rank === 1 && <p className="banner gold-banner">You won! Merry Christmas, champion!</p>}
+      {mine?.rank === 1 && <p className="banner gold-banner">You won!{xmas && " Merry Christmas, champion!"}</p>}
       {mine && mine.rank > 1 && (
         <p className="banner ok">You finished <b>#{mine.rank}</b> with <b>{mine.points}</b> points ({mine.correct}/{state.session.total} correct)</p>
       )}
       <Leaderboard rows={rows} meId={me.id} />
-      <p className="muted small">Merry Christmas!</p>
+      <p className="muted small">{xmas ? "Merry Christmas!" : "Well played, everyone!"}</p>
     </div>
   );
 }

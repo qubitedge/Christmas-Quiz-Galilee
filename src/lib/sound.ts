@@ -110,6 +110,12 @@ export function setSoundOn(on: boolean) {
   if (on) { ac().resume(); startMusic(); } else stopMusic();
 }
 
+/** Education themes are silent: stop everything without changing the saved Christmas preference. */
+export function silence() {
+  enabled = false;
+  stopMusic();
+}
+
 /** Lower the music while a question is open so players can concentrate. */
 export function duck(on: boolean) {
   ducked = on;

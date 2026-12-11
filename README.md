@@ -9,7 +9,8 @@ and compete on a live leaderboard.
 
 ## ⚡ Quick start (this implementation)
 
-1. **Database** — Supabase Dashboard → SQL Editor → run [`supabase/schema.sql`](supabase/schema.sql), then [`supabase/seed.sql`](supabase/seed.sql) (100 questions), then [`supabase/telugu.sql`](supabase/telugu.sql) (Telugu translations shown under the English; on an existing database run only this one). All questions in English + Telugu: [`questions.xlsx`](questions.xlsx).
+1. **Database** — Supabase Dashboard → SQL Editor → run [`supabase/schema.sql`](supabase/schema.sql), then [`supabase/seed.sql`](supabase/seed.sql) (100 questions), then [`supabase/telugu.sql`](supabase/telugu.sql) (Telugu translations shown under the English), then [`supabase/education.sql`](supabase/education.sql) (education quizzes: any subject + per-game theme). On an existing database run only the files you haven't run yet. All questions in English + Telugu: [`questions.xlsx`](questions.xlsx).
+   **Admin portal:** after sign-in pick *Christmas quiz* or *Education* → subject (AI, ML, Python… or type your own). Education games get a subject background and no music; players join only through the code/link the admin creates. **CSV upload:** *Download CSV template* → fill `question`, `option_a…d`, `answer` (A–D), optional `*_te` Telugu columns, `explanation` → *Upload CSV* (save as **CSV UTF-8** in Excel). Check the parser with `node src/lib/csv.check.mjs`.
 2. **Admin account** — Authentication → Users → *Add user* (email + password, auto-confirm). Then in the SQL Editor:
    ```sql
    insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';

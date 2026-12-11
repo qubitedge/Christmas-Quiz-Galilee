@@ -19,7 +19,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Sky />
         <main className="stage">
-          <img src="/images/galilee-logo.png" alt="Galilee Prayer Fellowship, Visakhapatnam" className="logo" width={96} height={86} />
+          <img src="/images/galilee-logo.png" alt="Galilee Prayer Fellowship, Visakhapatnam" className="logo" width={150} height={134} />
+          <p className="brand">Galilee Prayer Fellowship</p>
           {children}
         </main>
         <SoundToggle />

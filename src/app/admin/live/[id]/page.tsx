@@ -5,7 +5,7 @@ import { use, useEffect, useState } from "react";
 import { Confetti } from "@/components/Confetti";
 import { Countdown } from "@/components/Countdown";
 import { Leaderboard, Podium } from "@/components/Leaderboard";
-import { finalize, OPTIONS, useGame, useGameSounds, type GameState } from "@/lib/game";
+import { catLabel, finalize, OPTIONS, useGame, useGameSounds, useTheme, type GameState } from "@/lib/game";
 import { sfx } from "@/lib/sound";
 import { supabase } from "@/lib/supabase";
 
@@ -34,6 +34,7 @@ export default function LivePage({ params }: { params: Promise<{ id: string }> }
 function Live({ id, code }: { id: string; code: string }) {
   const { state, online, refresh, now } = useGame(code);
   useGameSounds(state, { chimeOnReveal: true });
+  useTheme(state?.session.theme);
   const [players, setPlayers] = useState<Player[]>([]);
   const [answerKey, setAnswerKey] = useState<string | null>(null);
   const [qr, setQr] = useState("");
@@ -118,7 +119,7 @@ function Live({ id, code }: { id: string; code: string }) {
           {q && (
             <section className="projector">
               <div className="q-head">
-                <p className="eyebrow">Question {q.number} of {s.total} · {q.category === "BIBLE" ? "Bible" : "Christmas"}</p>
+                <p className="eyebrow">Question {q.number} of {s.total} · {catLabel(q.category)}</p>
                 {q.status === "ACTIVE" && (
                   <Countdown deadline={q.deadline_ms} remaining={q.remaining_ms} total={s.timer} now={now} onDone={() => finalize(q.id)} />
                 )}
