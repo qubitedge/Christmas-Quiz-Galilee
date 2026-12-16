@@ -305,7 +305,7 @@ button.opt:disabled { cursor: default; }
 html:is([data-theme], :has(.edu-scene)) {
   --green: #1f2a5c; --green-2: #121a3d; --red: #6a4cf0; --red-2: #4630b8;
   --gold: #38c6d9; --gold-2: #1f93a3; --teal: #f0a63a;
-  --bg1: #0d1330; --bg2: #2a2370; --grid: rgba(130, 170, 255, .08); --glyph: "🎓";
+  --bg1: #101d1b; --bg2: #2c4a43; --glyph: "🎓"; /* default board: slate-green chalkboard */
 }
 html[data-theme="python"] { --green: #22466e; --green-2: #142b45; --red: #306998; --red-2: #1e4a6e; --gold: #ffd43b; --gold-2: #c9a400; --bg1: #0c1f33; --bg2: #2a5a8a; --glyph: "🐍"; }
 html[data-theme="ai"], html[data-theme="artificial-intelligence"] { --red: #9b4ced; --red-2: #6d2fb5; --gold: #ff7ad9; --gold-2: #c2459f; --bg1: #12082a; --bg2: #4a1d80; --glyph: "🤖"; }
@@ -326,10 +326,21 @@ html:is([data-theme], :has(.edu-scene)) body { background: var(--bg1); }
     radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(0, 0, 0, .5)), /* vignette: pulls the eye to the card */
     var(--subject-bg, none) center / cover no-repeat,
     var(--default-bg, none) center / cover no-repeat,
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 46px 46px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 46px 46px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), /* chalk dust grain */
+    radial-gradient(ellipse 30% 14% at 30% 30%, rgba(255, 255, 255, .05), transparent 70%), /* half-erased smudges */
+    radial-gradient(ellipse 26% 12% at 72% 68%, rgba(255, 255, 255, .045), transparent 70%),
     radial-gradient(ellipse 90% 70% at 75% 0%, var(--bg2), var(--bg1) 75%);
+  border-bottom: 14px solid #6b4a2f; /* wooden chalk ledge */
+  box-shadow: inset 0 0 0 10px #5a3d26, inset 0 0 0 12px rgba(0, 0, 0, .35); /* wooden frame */
 }
+.chalk {
+  position: absolute; z-index: 1; font-family: var(--font-hand), cursive; font-weight: 700; white-space: nowrap;
+  color: rgba(255, 255, 255, .16); text-shadow: 0 0 1px rgba(255, 255, 255, .25), 1px 1px 0 rgba(255, 255, 255, .05);
+  animation: chalk-drift 14s ease-in-out infinite alternate;
+}
+@keyframes chalk-drift { to { translate: 0 -10px; opacity: .6; } }
+@media (max-width: 700px) { .chalk { font-size: 1.1rem !important; } .chalk:nth-child(odd) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .chalk { animation: none; } }
 .edu-scene::before { /* big faint subject symbol */
   content: var(--glyph); position: absolute; right: 3vw; bottom: 2vh; font-size: 42vmin; line-height: 1; opacity: .09;
 }
