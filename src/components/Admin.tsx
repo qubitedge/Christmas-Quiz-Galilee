@@ -7,6 +7,7 @@ import { CSV_COLUMNS, csvToQuestions, toCsv } from "@/lib/csv";
 import { ALL_SUBJECTS, catLabel, isChristmas, OPTIONS, SUBJECTS, themeSlug, useTheme, type Option } from "@/lib/game";
 import { EDU as edu } from "@/lib/site";
 import { bgUrl, supabase } from "@/lib/supabase";
+import { Desk } from "./Desk";
 
 type Category = string; // BIBLE / CHRISTMAS, or an education subject
 type Question = {
@@ -61,23 +62,40 @@ function Login() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return (
-    <form
-      className="card center stack"
-      onSubmit={async (e) => {
-        e.preventDefault(); setBusy(true); setError("");
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) setError(error.message);
-        setBusy(false);
-      }}
+    <Desk
+      eyebrow={edu ? "Education Quiz Arena" : "Christmas Bible Quiz Arena"}
+      title={<>Host<br />Desk</>}
+      note={edu ? "Teachers only. Players join with the code ✎" : "Hosts only. Players join with the code ✎"}
+      banner="Host sign in"
+      pads={[
+        { k: "A", small: "ENTER", big: "SIGN IN", form: "login" },
+        { k: "B", small: "ESC", big: "BACK", href: "/" },
+      ]}
+      copy={<>
+        <p>{edu
+          ? "Sign in to open the question bank, pick a subject and launch a live quiz your whole class can join from any phone."
+          : "Sign in to set the questions, start the competition and put the live leaderboard up on the big screen."}</p>
+        <p>Move the lens slowly across the left page: every good quizmaster keeps a few answers in invisible ink.</p>
+      </>}
     >
-      <p className="eyebrow">{edu ? "Education Quiz Arena" : "Christmas Bible Quiz Arena"} · Host</p>
-      <h1>Admin sign in</h1>
-      <label className="field">Email<input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-      <label className="field">Password<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button className="btn big" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-      <Link href="/" className="link small">← Back to home</Link>
-    </form>
+      <form
+        id="login" className="stack"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (busy) return;
+          setBusy(true); setError("");
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) setError(error.message);
+          setBusy(false);
+        }}
+      >
+        <p className="sheet-head">Admin sign in</p>
+        <label className="field">Email<input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        <label className="field">Password<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
+        {error && <p className="error" role="alert">{error}</p>}
+        <button className="btn red big" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+      </form>
+    </Desk>
   );
 }
 
