@@ -5,6 +5,7 @@ import { Confetti } from "@/components/Confetti";
 import { Countdown } from "@/components/Countdown";
 import { Leaderboard, Podium, Rules } from "@/components/Leaderboard";
 import { catLabel, finalize, isChristmas, OPTIONS, useGame, useGameSounds, useTheme, type GameState, type Option } from "@/lib/game";
+import { EDU } from "@/lib/site";
 import { sfx } from "@/lib/sound";
 
 type Answer = { question_id: string; option: Option };
@@ -37,7 +38,8 @@ export default function Play({ params }: { params: Promise<{ code: string }> }) 
   }, [players]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (state === undefined || me === undefined) return <div className="card center"><p className="muted">Loading…</p></div>;
-  if (state === null) {
+  // Each website only plays its own games (both share one database).
+  if (state === null || isChristmas(state.session.theme) === EDU) {
     return (
       <div className="card center">
         <h2>Game not found</h2>

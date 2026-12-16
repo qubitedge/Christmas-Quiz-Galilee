@@ -5,7 +5,8 @@ import { use, useEffect, useState } from "react";
 import { Confetti } from "@/components/Confetti";
 import { Countdown } from "@/components/Countdown";
 import { Leaderboard, Podium } from "@/components/Leaderboard";
-import { catLabel, finalize, OPTIONS, useGame, useGameSounds, useTheme, type GameState } from "@/lib/game";
+import { catLabel, finalize, isChristmas, OPTIONS, useGame, useGameSounds, useTheme, type GameState } from "@/lib/game";
+import { EDU } from "@/lib/site";
 import { sfx } from "@/lib/sound";
 import { supabase } from "@/lib/supabase";
 
@@ -15,8 +16,8 @@ export default function LivePage({ params }: { params: Promise<{ id: string }> }
   const { id } = use(params);
   const [code, setCode] = useState<string | null | undefined>(undefined);
   useEffect(() => {
-    supabase.from("quiz_sessions").select("join_code").eq("id", id).maybeSingle()
-      .then(({ data }) => setCode(data?.join_code ?? null));
+    supabase.from("quiz_sessions").select("join_code,theme").eq("id", id).maybeSingle()
+      .then(({ data }) => setCode(data && isChristmas(data.theme) !== EDU ? data.join_code : null));
   }, [id]);
   if (code === undefined) return <div className="card center"><p className="muted">Loading…</p></div>;
   if (!code) {

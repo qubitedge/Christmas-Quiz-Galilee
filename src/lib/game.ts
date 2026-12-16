@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { supabase } from "./supabase";
+import { bgUrl, supabase } from "./supabase";
 import { duck, sfx, silence } from "./sound";
 
 export type Option = "A" | "B" | "C" | "D";
@@ -97,13 +97,24 @@ export function useGameSounds(state: GameState | null | undefined, { chimeOnReve
 export const isChristmas = (theme?: string | null) => !theme || theme === "CHRISTMAS";
 export const catLabel = (c: string) => (c === "BIBLE" ? "Bible" : c === "CHRISTMAS" ? "Christmas" : c);
 
+/** The education platform's 10 built-in subjects (hosts can still type any other subject). */
+export const SUBJECTS: [name: string, icon: string][] = [
+  ["AI", "🤖"], ["Machine Learning", "📈"], ["Python", "🐍"], ["Data Science", "📊"], ["Web Development", "🌐"],
+  ["Maths", "➗"], ["Science", "🔬"], ["General Knowledge", "🌍"], ["Cybersecurity", "🔐"], ["Databases", "🗄️"],
+];
+/** Theme of a mixed game that draws questions from every subject. */
+export const ALL_SUBJECTS = "All Subjects";
+export const themeSlug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 /** Christmas is the default look. Any other theme (an education subject) gets its own backdrop and no music. */
 export function useTheme(theme?: string | null) {
   useEffect(() => {
     const root = document.documentElement;
     if (isChristmas(theme)) return void delete root.dataset.theme;
-    root.dataset.theme = theme!.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const slug = themeSlug(theme!);
+    root.dataset.theme = slug;
+    root.style.setProperty("--subject-bg", `url("${bgUrl(slug)}")`);
     silence();
-    return () => void delete root.dataset.theme;
+    return () => { delete root.dataset.theme; root.style.removeProperty("--subject-bg"); };
   }, [theme]);
 }

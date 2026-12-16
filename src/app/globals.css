@@ -301,8 +301,8 @@ button.opt:disabled { cursor: default; }
 }
 .banner.gold-banner { background: linear-gradient(90deg, #f3e2b0, #fff6dc, #f3e2b0); color: var(--green); border: 2px solid var(--gold); font-size: 1.1rem; }
 
-/* ───────── Education themes: subject backdrop, no snow, no music ───────── */
-html[data-theme] {
+/* ───────── Education site (NEXT_PUBLIC_SITE=edu): uploaded or subject backdrop, no snow, no music ───────── */
+html:is([data-theme], :has(.edu-scene)) {
   --green: #1f2a5c; --green-2: #121a3d; --red: #6a4cf0; --red-2: #4630b8;
   --gold: #38c6d9; --gold-2: #1f93a3; --teal: #f0a63a;
   --bg1: #0d1330; --bg2: #2a2370; --grid: rgba(130, 170, 255, .08); --glyph: "🎓";
@@ -314,18 +314,33 @@ html[data-theme="data-science"] { --red: #e0607e; --red-2: #a83d57; --gold: #ffc
 html[data-theme="web-development"] { --red: #e44d26; --red-2: #a8361a; --gold: #2a9df4; --gold-2: #1a6fb0; --bg1: #101827; --bg2: #26365a; --glyph: "🌐"; }
 html[data-theme="maths"], html[data-theme="math"] { --glyph: "➗"; --bg2: #1d3c6e; }
 html[data-theme="science"] { --red: #2bb673; --red-2: #1d8051; --glyph: "🔬"; --bg2: #134a3a; }
-html[data-theme] body { background: var(--bg1); }
-html[data-theme] .scene {
+html[data-theme="general-knowledge"] { --red: #d9822b; --red-2: #a35f1b; --gold: #5ec8f2; --gold-2: #2f93bb; --bg1: #101c2c; --bg2: #2c4a6b; --glyph: "🌍"; }
+html[data-theme="cybersecurity"] { --green: #0e2e1f; --green-2: #071a11; --red: #18a558; --red-2: #0f7a40; --gold: #7cff9b; --gold-2: #3fbf63; --bg1: #040d08; --bg2: #0d3a22; --glyph: "🔐"; }
+html[data-theme="databases"] { --red: #336791; --red-2: #234a69; --gold: #f2b134; --gold-2: #c08714; --bg1: #0b1622; --bg2: #24425f; --glyph: "🗄️"; }
+html[data-theme="all-subjects"] { --glyph: "🎯"; }
+html:is([data-theme], :has(.edu-scene)) body { background: var(--bg1); }
+/* Layers, top first: the subject's upload, the platform's upload, then the built-in theme.
+   A missing upload simply doesn't draw, so the next layer shows through. */
+.scene.edu-scene {
   background:
+    var(--subject-bg, none) center / cover no-repeat,
+    var(--default-bg, none) center / cover no-repeat,
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 46px 46px,
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 46px 46px,
     radial-gradient(ellipse 90% 70% at 75% 0%, var(--bg2), var(--bg1) 75%);
 }
-html[data-theme] .scene::before { /* big faint subject symbol */
+.edu-scene::before { /* big faint subject symbol */
   content: var(--glyph); position: absolute; right: 3vw; bottom: 2vh; font-size: 42vmin; line-height: 1; opacity: .09;
 }
-html[data-theme] .scene::after { background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(255, 255, 255, .07), transparent 75%); }
-html[data-theme] :is(.snow, .sound-toggle, .brand) { display: none; }
+.edu-scene::after { background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(255, 255, 255, .07), transparent 75%); }
+.subject-strip { list-style: none; padding: 0; margin: 18px 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.subject-strip li { font-size: .82rem; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .7); border: 1px solid rgba(0, 0, 0, .08); }
+.modes.subjects { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+.modes.subjects .mode { padding: 16px 10px; }
+.modes.subjects .mode .icon { font-size: 2rem; }
+.bg-upload { border-top: 1px solid rgba(0, 0, 0, .08); padding-top: 18px; }
+.bg-preview { width: min(360px, 100%); aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 1px solid rgba(0, 0, 0, .1); }
+.btn.disabled { opacity: .6; pointer-events: none; }
 
 /* ───────── Admin ───────── */
 .modes { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
