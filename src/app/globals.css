@@ -323,6 +323,7 @@ html:is([data-theme], :has(.edu-scene)) body { background: var(--bg1); }
    A missing upload simply doesn't draw, so the next layer shows through. */
 .scene.edu-scene {
   background:
+    radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(0, 0, 0, .5)), /* vignette: pulls the eye to the card */
     var(--subject-bg, none) center / cover no-repeat,
     var(--default-bg, none) center / cover no-repeat,
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 46px 46px,
@@ -332,7 +333,17 @@ html:is([data-theme], :has(.edu-scene)) body { background: var(--bg1); }
 .edu-scene::before { /* big faint subject symbol */
   content: var(--glyph); position: absolute; right: 3vw; bottom: 2vh; font-size: 42vmin; line-height: 1; opacity: .09;
 }
-.edu-scene::after { background: radial-gradient(ellipse 60% 55% at 50% 42%, rgba(255, 255, 255, .07), transparent 75%); }
+.edu-scene::after { /* slow aurora in the subject's own colours */
+  inset: -25%;
+  background:
+    radial-gradient(38% 32% at 22% 28%, color-mix(in srgb, var(--red) 60%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 78% 72%, color-mix(in srgb, var(--gold) 45%, transparent), transparent 70%),
+    radial-gradient(28% 26% at 62% 18%, color-mix(in srgb, var(--teal) 35%, transparent), transparent 70%);
+  filter: blur(50px); opacity: .5;
+  animation: aurora 26s ease-in-out infinite alternate;
+}
+@keyframes aurora { to { transform: translate3d(5%, -4%, 0) rotate(10deg) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .edu-scene::after { animation: none; } }
 .subject-strip { list-style: none; padding: 0; margin: 18px 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .subject-strip li { font-size: .82rem; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .7); border: 1px solid rgba(0, 0, 0, .08); }
 .modes.subjects { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
