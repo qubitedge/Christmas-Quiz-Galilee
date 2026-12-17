@@ -46,7 +46,7 @@ function Live({ id, code }: { id: string; code: string }) {
   const qid = state?.question?.id;
 
   useEffect(() => {
-    const url = `${process.env.NEXT_PUBLIC_APP_URL || location.origin}/play/${code}`;
+    const url = `${location.origin}/play/${code}`;
     setJoinUrl(url);
     QRCode.toDataURL(url, { margin: 1, width: 320, color: { dark: "#143C30", light: "#F8F5EA" } }).then(setQr);
   }, [code]);

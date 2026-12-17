@@ -13,7 +13,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; min-height: 100%; }
+html, body { margin: 0; min-height: 100%; overflow-x: clip; } /* the tilted book may poke past the edge: never scroll sideways */
 body {
   font-family: var(--font-body), system-ui, sans-serif;
   color: var(--ink);
@@ -460,7 +460,9 @@ html:is([data-theme], :has(.edu-scene)) .desk { --desk-ink: #f6ece0; --desk-acce
   position: relative; width: 90em; height: 60em; margin: 3em auto 5em; transform-style: preserve-3d;
   transform: rotateZ(-4deg) rotateX(calc(17deg + var(--tx, 0deg))) rotateY(calc(-9deg + var(--ty, 0deg)));
   animation: desk-fly 1.1s cubic-bezier(.16, .8, .24, 1) .25s backwards;
+  pointer-events: none; /* the page planes are coplanar with the form and would steal clicks; only .sheet and .hit take input */
 }
+.sheet, .hit { pointer-events: auto; }
 .pg { position: absolute; top: 0; width: 45em; height: 60em; transform-style: preserve-3d; }
 .pg.l, .cover .back, .zoomed {
   background: linear-gradient(90deg, transparent 82%, rgba(90, 60, 30, .2)),
