@@ -317,6 +317,7 @@ html[data-theme="science"] { --red: #2bb673; --red-2: #1d8051; --glyph: "🔬"; 
 html[data-theme="general-knowledge"] { --red: #d9822b; --red-2: #a35f1b; --gold: #5ec8f2; --gold-2: #2f93bb; --bg1: #101c2c; --bg2: #2c4a6b; --glyph: "🌍"; }
 html[data-theme="cybersecurity"] { --green: #0e2e1f; --green-2: #071a11; --red: #18a558; --red-2: #0f7a40; --gold: #7cff9b; --gold-2: #3fbf63; --bg1: #040d08; --bg2: #0d3a22; --glyph: "🔐"; }
 html[data-theme="databases"] { --red: #336791; --red-2: #234a69; --gold: #f2b134; --gold-2: #c08714; --bg1: #0b1622; --bg2: #24425f; --glyph: "🗄️"; }
+html[data-theme="learning-analytics-predictive-ai"] { --red: #3b82c4; --red-2: #285d8f; --gold: #f5b942; --gold-2: #c48a1c; --bg1: #0d1526; --bg2: #2b3f6b; --glyph: "🎓"; }
 html[data-theme="all-subjects"] { --glyph: "🎯"; }
 html:is([data-theme], :has(.edu-scene)) body { background: var(--bg1); }
 /* Layers, top first: the subject's upload, the platform's upload, then the built-in theme.

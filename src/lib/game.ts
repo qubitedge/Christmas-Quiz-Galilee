@@ -97,10 +97,11 @@ export function useGameSounds(state: GameState | null | undefined, { chimeOnReve
 export const isChristmas = (theme?: string | null) => !theme || theme === "CHRISTMAS";
 export const catLabel = (c: string) => (c === "BIBLE" ? "Bible" : c === "CHRISTMAS" ? "Christmas" : c);
 
-/** The education platform's 10 built-in subjects (hosts can still type any other subject). */
+/** The education platform's built-in subjects (hosts can still type any other subject). */
 export const SUBJECTS: [name: string, icon: string][] = [
   ["AI", "🤖"], ["Machine Learning", "📈"], ["Python", "🐍"], ["Data Science", "📊"], ["Web Development", "🌐"],
   ["Maths", "➗"], ["Science", "🔬"], ["General Knowledge", "🌍"], ["Cybersecurity", "🔐"], ["Databases", "🗄️"],
+  ["Learning Analytics & Predictive AI", "🎓"],
 ];
 /** Theme of a mixed game that draws questions from every subject. */
 export const ALL_SUBJECTS = "All Subjects";
