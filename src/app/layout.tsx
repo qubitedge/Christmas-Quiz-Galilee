@@ -16,6 +16,7 @@ export const metadata: Metadata = EDU
 export const viewport: Viewport = { themeColor: EDU ? "#101d1b" : "#143C30", width: "device-width", initialScale: 1 };
 
 // Chalk scribbles on the Education backdrop: [left %, top %, tilt °, size rem, text]. Edges only, the card covers the middle.
+// Notes past 60% are anchored by their right edge so they never run off a narrow screen.
 const CHALK: [number, number, number, number, string][] = [
   [30, 30, -6, 2.2, "E = mc²"], [24, 3, 4, 1.6, "a² + b² = c²"], [70, 5, -3, 1.7, "∫ x dx = x²⁄2 + C"], [88, 14, 8, 2.4, "π"],
   [22, 64, 3, 1.5, "for i in range(n):"], [83, 30, -5, 1.6, "σ(z) = 1 ⁄ (1 + e⁻ᶻ)"], [2, 40, -8, 2.6, "Σ"], [90, 46, 5, 1.8, "H₂O"],
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <style>{`:root { --default-bg: url("${bgUrl("default")}"); }`}</style>
             <div className="scene edu-scene" aria-hidden>
               {CHALK.map(([x, y, r, s, t], i) => (
-                <span key={t} className="chalk" style={{ left: `${x}%`, top: `${y}%`, fontSize: `${s}rem`, rotate: `${r}deg`, animationDelay: `${-i * 1.7}s` }}>{t}</span>
+                <span key={t} className="chalk" style={{ ...(x > 60 ? { right: `${Math.max(2, 92 - x)}%` } : { left: `${x}%` }), top: `${y}%`, fontSize: `${s}rem`, rotate: `${r}deg`, animationDelay: `${-i * 1.7}s` }}>{t}</span>
               ))}
             </div>
             <main className="stage">{children}</main>
